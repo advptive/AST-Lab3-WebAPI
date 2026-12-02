@@ -2,7 +2,7 @@ using ApiTests.Models;
 
 namespace ApiTests.Context;
 
-//дані, які кроки бронювання передають один одному
+//дані які кроки бронювання передають один одному
 public class BookingContext
 {
     public string? Token { get; set; }

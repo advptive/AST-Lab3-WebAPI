@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-//посилання на ресурс: name + url
+//посилання на ресурс name + url
 public class NamedResource
 {
     [JsonPropertyName("name")]
@@ -12,7 +12,7 @@ public class NamedResource
     public string Url { get; set; } = string.Empty;
 }
 
-//покемон (тільки потрібні поля)
+//покемон
 public class Pokemon
 {
     [JsonPropertyName("id")]

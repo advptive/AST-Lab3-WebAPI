@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-//модель бронювання; jsonpropertyname задає назву поля в json
+//модель бронювання
 public record Booking
 {
     [JsonPropertyName("firstname")]
@@ -26,7 +26,7 @@ public record Booking
 
 public record BookingDates
 {
-    //дати рядком: рік-місяць-день
+    //дати рядком рік-місяць-день
     [JsonPropertyName("checkin")]
     public string CheckIn { get; init; } = string.Empty;
 

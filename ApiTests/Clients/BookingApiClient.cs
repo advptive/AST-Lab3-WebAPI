@@ -3,7 +3,7 @@ using RestSharp;
 
 namespace ApiTests.Clients;
 
-//клієнт для restful booker: один метод = один endpoint, перевірок тут немає
+//клієнт для restful booker
 public class BookingApiClient : IDisposable
 {
     private readonly RestClient _client;
@@ -15,7 +15,7 @@ public class BookingApiClient : IDisposable
         _host = new Uri(baseUrl).Host;
     }
 
-    //get /ping: перевірка, що сервер живий (201)
+    //get /ping: перевірка що сервер живий (201)
     public Task<RestResponse> PingAsync() =>
         _client.ExecuteAsync(new RestRequest("ping", Method.Get));
 

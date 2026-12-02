@@ -2,7 +2,7 @@ using RestSharp;
 
 namespace ApiTests.Clients;
 
-//клієнт для pokeapi: тільки get, без авторизації
+//клієнт для pokeapi, тільки get без авторизації
 public class PokeApiClient : IDisposable
 {
     private readonly RestClient _client;

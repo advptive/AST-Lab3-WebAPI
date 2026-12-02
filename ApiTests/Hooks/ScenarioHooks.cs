@@ -5,7 +5,7 @@ using Reqnroll.BoDi;
 
 namespace ApiTests.Hooks;
 
-//хуки: до сценарію створюємо клієнт, після - прибираємо дані і звільняємо пам'ять
+//до сценарію створюємо клієнт, після прибираємо дані і звільняємо пам'ять
 [Binding]
 public class ScenarioHooks
 {
@@ -27,7 +27,7 @@ public class ScenarioHooks
         var client = _container.Resolve<BookingApiClient>();
         var ctx = _container.Resolve<BookingContext>();
 
-        //видаляємо бронювання, яке тест створив, але не видалив
+        //видаляємо бронювання яке тест створив
         if (ctx.BookingId is int id && !ctx.Deleted)
         {
             var token = ctx.Token;

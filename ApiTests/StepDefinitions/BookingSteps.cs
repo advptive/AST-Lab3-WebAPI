@@ -60,7 +60,7 @@ public class BookingSteps
         _ctx.ExpectedBooking = booking;
     }
 
-    //when (одна дія на сценарій)
+    //when
 
     [When("я авторизуюся з логіном {string} та паролем {string}")]
     public async Task WhenIAuthorize(string username, string password)

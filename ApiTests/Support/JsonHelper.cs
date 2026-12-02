@@ -3,7 +3,7 @@ using RestSharp;
 
 namespace ApiTests.Support;
 
-//десеріалізація: json з відповіді -> об'єкт
+//десеріалізація json з відповіді в об'єкт
 public static class JsonHelper
 {
     public static T Deserialize<T>(RestResponse response)
