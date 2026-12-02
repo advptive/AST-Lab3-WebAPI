@@ -2,7 +2,7 @@ using ApiTests.Models;
 
 namespace ApiTests.TestData;
 
-/// <summary>Генерує тестові дані бронювань (дати - у майбутньому, формат yyyy-MM-dd).</summary>
+//готові тестові бронювання
 public static class BookingFactory
 {
     public static Booking Create(string firstName, string lastName, int totalPrice, bool depositPaid) => new()

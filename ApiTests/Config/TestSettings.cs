@@ -1,9 +1,6 @@
 namespace ApiTests.Config;
 
-/// <summary>
-/// Налаштування тестів: адреси API та облікові дані адміністратора.
-/// Облікові дані взяті з документації Restful Booker (розділ Auth - CreateToken).
-/// </summary>
+//адреси api і логін/пароль адміна з документації
 public static class TestSettings
 {
     public const string BookingBaseUrl = "https://restful-booker.herokuapp.com";

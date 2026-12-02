@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-/// <summary>Посилання на ресурс PokeAPI: { "name": "...", "url": "..." }</summary>
+//посилання на ресурс: name + url
 public class NamedResource
 {
     [JsonPropertyName("name")]
@@ -12,7 +12,7 @@ public class NamedResource
     public string Url { get; set; } = string.Empty;
 }
 
-/// <summary>Відповідь GET /pokemon/{name або id} (лише потрібні нам поля)</summary>
+//покемон (тільки потрібні поля)
 public class Pokemon
 {
     [JsonPropertyName("id")]
@@ -40,7 +40,7 @@ public class PokemonTypeSlot
     public NamedResource Type { get; set; } = new();
 }
 
-/// <summary>Відповідь GET /pokemon?limit=N&amp;offset=M (посторінковий список)</summary>
+//сторінка списку покемонів
 public class PokemonPage
 {
     [JsonPropertyName("count")]
@@ -56,7 +56,7 @@ public class PokemonPage
     public List<NamedResource> Results { get; set; } = new();
 }
 
-/// <summary>Відповідь GET /type/{name}</summary>
+//тип покемонів і список покемонів цього типу
 public class PokemonTypeInfo
 {
     [JsonPropertyName("name")]

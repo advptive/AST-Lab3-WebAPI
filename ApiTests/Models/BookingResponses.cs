@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-/// <summary>Відповідь на POST /booking: { "bookingid": 1, "booking": { ... } }</summary>
+//відповідь post /booking: id + саме бронювання
 public class CreatedBooking
 {
     [JsonPropertyName("bookingid")]
@@ -12,7 +12,7 @@ public class CreatedBooking
     public Booking Booking { get; set; } = new();
 }
 
-/// <summary>Елемент списку GET /booking: [ { "bookingid": 1 }, ... ]</summary>
+//елемент списку get /booking
 public class BookingIdItem
 {
     [JsonPropertyName("bookingid")]

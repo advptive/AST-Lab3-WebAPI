@@ -7,7 +7,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
   Background:
     Given сервіс бронювань доступний
 
-  # ---------- Авторизація (POST /auth) ----------
+  #авторизація: post /auth
 
   @smoke @positive @auth
   Scenario: Отримання токена адміністратором
@@ -21,7 +21,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
     Then статус відповіді 200
     And відповідь містить причину відмови "Bad credentials"
 
-  # ---------- Create (POST /booking) ----------
+  #create: post /booking
 
   @smoke @positive @create
   Scenario Outline: Створення нового бронювання
@@ -37,7 +37,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
       | Olena     | Kovalenko  | 820        | false       |
       | Taras     | Shevchenko | 99         | true        |
 
-  # ---------- Read (GET /booking, GET /booking/{id}) ----------
+  #read: get /booking, get /booking/{id}
 
   @smoke @positive @read
   Scenario: Отримання списку всіх бронювань
@@ -57,7 +57,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
     When я запитую бронювання з ідентифікатором 999999999
     Then статус відповіді 404
 
-  # ---------- Update (PUT /booking/{id}) ----------
+  #update: put /booking/{id}
 
   @positive @update
   Scenario: Повне оновлення бронювання
@@ -74,7 +74,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
     Then статус відповіді 403
     And бронювання не змінилося
 
-  # ---------- Partial update (PATCH /booking/{id}) ----------
+  #partial update: patch /booking/{id}
 
   @positive @patch
   Scenario: Часткове оновлення бронювання
@@ -84,7 +84,7 @@ Feature: Керування бронюваннями готелю (Restful Booke
     Then статус відповіді 200
     And бронювання у відповіді збігається з очікуваним
 
-  # ---------- Delete (DELETE /booking/{id}) ----------
+  #delete: delete /booking/{id}
 
   @positive @delete
   Scenario: Видалення бронювання

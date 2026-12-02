@@ -2,16 +2,16 @@ using ApiTests.Models;
 
 namespace ApiTests.Context;
 
-/// <summary>Дані сценаріїв бронювання, якими обмінюються кроки.</summary>
+//дані, які кроки бронювання передають один одному
 public class BookingContext
 {
     public string? Token { get; set; }
     public int? BookingId { get; set; }
     public bool Deleted { get; set; }
 
-    /// <summary>Те, що ми надіслали в POST.</summary>
+    //що надіслали в post
     public Booking? SentBooking { get; set; }
 
-    /// <summary>Яким бронювання ПОВИННО бути на сервері зараз.</summary>
+    //яким бронювання має бути зараз
     public Booking? ExpectedBooking { get; set; }
 }

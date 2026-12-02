@@ -8,10 +8,7 @@ using ApiTests.TestData;
 
 namespace ApiTests.StepDefinitions;
 
-/// <summary>
-/// Прив'язки (bindings) кроків з Features/Booking.feature до C#-коду.
-/// Залежності (клієнт і контексти) Reqnroll передає через конструктор.
-/// </summary>
+//кроки з booking.feature
 [Binding]
 public class BookingSteps
 {
@@ -26,7 +23,7 @@ public class BookingSteps
         _ctx = ctx;
     }
 
-    // ---------------- Given ----------------
+    //given
 
     [Given("сервіс бронювань доступний")]
     public async Task GivenBookingServiceIsAvailable()
@@ -63,7 +60,7 @@ public class BookingSteps
         _ctx.ExpectedBooking = booking;
     }
 
-    // ---------------- When (одна дія на сценарій) ----------------
+    //when (одна дія на сценарій)
 
     [When("я авторизуюся з логіном {string} та паролем {string}")]
     public async Task WhenIAuthorize(string username, string password)
@@ -103,13 +100,13 @@ public class BookingSteps
     {
         var updated = BookingFactory.Updated();
         _api.LastResponse = await _client.UpdateBookingAsync(_ctx.BookingId!.Value, updated, _ctx.Token);
-        _ctx.ExpectedBooking = updated; // після PUT бронювання має повністю замінитися
+        _ctx.ExpectedBooking = updated; //після put бронювання повністю нове
     }
 
     [When("я повністю оновлюю бронювання новими даними без авторизації")]
     public async Task WhenIFullyUpdateBookingWithoutToken()
     {
-        // ExpectedBooking НЕ змінюємо: без токена сервер не повинен нічого змінити
+        //без токена нічого не має змінитися
         _api.LastResponse = await _client.UpdateBookingAsync(_ctx.BookingId!.Value, BookingFactory.Updated(), token: null);
     }
 
@@ -118,7 +115,7 @@ public class BookingSteps
     {
         var fields = new Dictionary<string, object> { ["lastname"] = newLastName };
         _api.LastResponse = await _client.PartialUpdateBookingAsync(_ctx.BookingId!.Value, fields, _ctx.Token);
-        // with-вираз: копія очікуваного бронювання, де змінено тільки прізвище
+        //копія очікуваного зі зміненим прізвищем
         _ctx.ExpectedBooking = _ctx.ExpectedBooking! with { LastName = newLastName };
     }
 
@@ -135,7 +132,7 @@ public class BookingSteps
         _api.LastResponse = await _client.DeleteBookingAsync(_ctx.BookingId!.Value, token: null);
     }
 
-    // ---------------- Then ----------------
+    //then
 
     [Then("відповідь містить токен авторизації")]
     public void ThenResponseContainsToken()
@@ -163,7 +160,7 @@ public class BookingSteps
     public void ThenCreatedBookingContainsSentData()
     {
         var created = JsonHelper.Deserialize<CreatedBooking>(_api.LastResponse!);
-        Assert.AreEqual(_ctx.SentBooking, created.Booking); // порівняння record за значенням
+        Assert.AreEqual(_ctx.SentBooking, created.Booking); //порівнюємо всі поля
     }
 
     [Then("список бронювань не порожній")]

@@ -3,11 +3,7 @@ using RestSharp;
 
 namespace ApiTests.Clients;
 
-/// <summary>
-/// Обгортка над RestClient для Restful Booker API.
-/// Кожен метод = один endpoint з документації. Метод лише надсилає запит
-/// і повертає RestResponse; перевірки (Assert) робляться в Then-кроках.
-/// </summary>
+//клієнт для restful booker: один метод = один endpoint, перевірок тут немає
 public class BookingApiClient : IDisposable
 {
     private readonly RestClient _client;
@@ -19,11 +15,11 @@ public class BookingApiClient : IDisposable
         _host = new Uri(baseUrl).Host;
     }
 
-    // GET /ping – HealthCheck, при успіху повертає 201 Created
+    //get /ping: перевірка, що сервер живий (201)
     public Task<RestResponse> PingAsync() =>
         _client.ExecuteAsync(new RestRequest("ping", Method.Get));
 
-    // POST /auth – створення токена
+    //post /auth: отримати токен
     public Task<RestResponse> CreateTokenAsync(string username, string password)
     {
         var request = new RestRequest("auth", Method.Post);
@@ -31,7 +27,7 @@ public class BookingApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // GET /booking – список ідентифікаторів усіх бронювань
+    //get /booking: список id усіх бронювань
     public Task<RestResponse> GetBookingIdsAsync()
     {
         var request = new RestRequest("booking", Method.Get);
@@ -39,7 +35,7 @@ public class BookingApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // GET /booking/{id} – одне бронювання
+    //get /booking/{id}: одне бронювання
     public Task<RestResponse> GetBookingAsync(int id)
     {
         var request = new RestRequest("booking/{id}", Method.Get);
@@ -48,16 +44,16 @@ public class BookingApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // POST /booking – створення (токен НЕ потрібен)
+    //post /booking: створити (без токена)
     public Task<RestResponse> CreateBookingAsync(Booking booking)
     {
         var request = new RestRequest("booking", Method.Post);
         request.AddHeader("Accept", "application/json");
-        request.AddJsonBody(booking); // серіалізація об'єкта в JSON + Content-Type: application/json
+        request.AddJsonBody(booking); //об'єкт -> json
         return _client.ExecuteAsync(request);
     }
 
-    // PUT /booking/{id} – повне оновлення (потрібен токен)
+    //put /booking/{id}: повне оновлення (з токеном)
     public Task<RestResponse> UpdateBookingAsync(int id, Booking booking, string? token)
     {
         var request = new RestRequest("booking/{id}", Method.Put);
@@ -68,18 +64,18 @@ public class BookingApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // PATCH /booking/{id} – часткове оновлення (потрібен токен)
+    //patch /booking/{id}: часткове оновлення (з токеном)
     public Task<RestResponse> PartialUpdateBookingAsync(int id, IDictionary<string, object> fields, string? token)
     {
         var request = new RestRequest("booking/{id}", Method.Patch);
         request.AddUrlSegment("id", id);
         request.AddHeader("Accept", "application/json");
         AddToken(request, token);
-        request.AddJsonBody(fields); // надсилаємо ЛИШЕ поля, які змінюємо
+        request.AddJsonBody(fields); //тільки змінені поля
         return _client.ExecuteAsync(request);
     }
 
-    // DELETE /booking/{id} – видалення (потрібен токен), без тіла
+    //delete /booking/{id}: видалити (з токеном), тіла немає
     public Task<RestResponse> DeleteBookingAsync(int id, string? token)
     {
         var request = new RestRequest("booking/{id}", Method.Delete);
@@ -88,10 +84,7 @@ public class BookingApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    /// <summary>
-    /// Токен передається в заголовку запиту через cookie: "Cookie: token=abc123"
-    /// (так вимагає документація для PUT, PATCH і DELETE).
-    /// </summary>
+    //токен іде в заголовку cookie
     private void AddToken(RestRequest request, string? token)
     {
         if (!string.IsNullOrEmpty(token))

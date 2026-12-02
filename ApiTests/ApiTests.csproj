@@ -9,12 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Один тестовий фреймворк: Reqnroll + MSTest (не змішувати з NUnit/xUnit) -->
+    <!--один тестовий фреймворк: reqnroll + mstest-->
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="MSTest.TestAdapter" Version="3.6.4" />
     <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
     <PackageReference Include="Reqnroll.MsTest" Version="2.2.1" />
-    <!-- HTTP-клієнт для роботи з Web API -->
+    <!--клієнт для http-запитів-->
     <PackageReference Include="RestSharp" Version="112.1.0" />
   </ItemGroup>
 

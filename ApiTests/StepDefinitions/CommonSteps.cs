@@ -2,10 +2,7 @@ using ApiTests.Context;
 
 namespace ApiTests.StepDefinitions;
 
-/// <summary>
-/// Спільні кроки для обох feature-файлів. Перевірка статус-коду -
-/// ПЕРША перевірка будь-якого запиту, тому вона в одному методі для всіх.
-/// </summary>
+//спільний крок для обох api: перевірка статус-коду
 [Binding]
 public class CommonSteps
 {

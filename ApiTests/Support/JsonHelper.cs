@@ -3,10 +3,7 @@ using RestSharp;
 
 namespace ApiTests.Support;
 
-/// <summary>
-/// Десеріалізація: перетворення JSON-рядка з тіла відповіді в C#-об'єкт.
-/// (Серіалізація - зворотне: об'єкт -> JSON, її робить AddJsonBody.)
-/// </summary>
+//десеріалізація: json з відповіді -> об'єкт
 public static class JsonHelper
 {
     public static T Deserialize<T>(RestResponse response)

@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-/// <summary>Тіло запиту POST /auth</summary>
+//тіло запиту post /auth
 public class AuthRequest
 {
     [JsonPropertyName("username")]
@@ -12,10 +12,7 @@ public class AuthRequest
     public string Password { get; set; } = string.Empty;
 }
 
-/// <summary>
-/// Відповідь POST /auth. Успіх: { "token": "abc123" }.
-/// Невірні дані: { "reason": "Bad credentials" } (статус при цьому теж 200!).
-/// </summary>
+//відповідь post /auth: token або reason при невірному паролі
 public class AuthResponse
 {
     [JsonPropertyName("token")]

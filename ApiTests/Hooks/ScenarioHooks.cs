@@ -5,12 +5,7 @@ using Reqnroll.BoDi;
 
 namespace ApiTests.Hooks;
 
-/// <summary>
-/// Хуки - методи, які Reqnroll викликає на певних етапах виконання.
-/// BeforeScenario: створюємо (завантажуємо) HTTP-клієнт і кладемо в DI-контейнер.
-/// AfterScenario: прибираємо тестові дані та звільняємо клієнт з пам'яті.
-/// Тег у дужках означає, що хук спрацьовує лише для сценаріїв з цим тегом.
-/// </summary>
+//хуки: до сценарію створюємо клієнт, після - прибираємо дані і звільняємо пам'ять
 [Binding]
 public class ScenarioHooks
 {
@@ -32,8 +27,7 @@ public class ScenarioHooks
         var client = _container.Resolve<BookingApiClient>();
         var ctx = _container.Resolve<BookingContext>();
 
-        // Якщо сценарій створив бронювання і не видалив його - видаляємо,
-        // щоб не залишати "сміття" на сервері.
+        //видаляємо бронювання, яке тест створив, але не видалив
         if (ctx.BookingId is int id && !ctx.Deleted)
         {
             var token = ctx.Token;

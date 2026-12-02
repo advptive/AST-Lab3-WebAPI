@@ -2,12 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace ApiTests.Models;
 
-/// <summary>
-/// Модель бронювання (тіло запитів POST/PUT і відповідей GET/PUT/PATCH).
-/// JsonPropertyName потрібен, бо в API поля записані малими літерами без розділювачів
-/// (firstname, totalprice), а в C# властивості названі в PascalCase.
-/// record дає порівняння за значенням: два бронювання з однаковими полями рівні.
-/// </summary>
+//модель бронювання; jsonpropertyname задає назву поля в json
 public record Booking
 {
     [JsonPropertyName("firstname")]
@@ -31,7 +26,7 @@ public record Booking
 
 public record BookingDates
 {
-    // Дати зберігаємо рядком у форматі yyyy-MM-dd, як у документації API
+    //дати рядком: рік-місяць-день
     [JsonPropertyName("checkin")]
     public string CheckIn { get; init; } = string.Empty;
 

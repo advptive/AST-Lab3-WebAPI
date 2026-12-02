@@ -5,7 +5,7 @@ using ApiTests.Support;
 
 namespace ApiTests.StepDefinitions;
 
-/// <summary>Прив'язки кроків з Features/Pokemon.feature.</summary>
+//кроки з pokemon.feature
 [Binding]
 public class PokemonSteps
 {

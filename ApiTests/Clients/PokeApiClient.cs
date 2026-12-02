@@ -2,10 +2,7 @@ using RestSharp;
 
 namespace ApiTests.Clients;
 
-/// <summary>
-/// Обгортка над RestClient для PokeAPI (https://pokeapi.co).
-/// API лише для читання: підтримує тільки GET, авторизація не потрібна.
-/// </summary>
+//клієнт для pokeapi: тільки get, без авторизації
 public class PokeApiClient : IDisposable
 {
     private readonly RestClient _client;
@@ -15,7 +12,7 @@ public class PokeApiClient : IDisposable
         _client = new RestClient(new RestClientOptions(baseUrl));
     }
 
-    // GET /pokemon/{name або id}
+    //get /pokemon/{name або id}
     public Task<RestResponse> GetPokemonAsync(string nameOrId)
     {
         var request = new RestRequest("pokemon/{nameOrId}", Method.Get);
@@ -24,7 +21,7 @@ public class PokeApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // GET /pokemon?limit=N&offset=M – посторінковий список
+    //get /pokemon?limit=&offset=: список посторінково
     public Task<RestResponse> GetPokemonPageAsync(int limit, int offset = 0)
     {
         var request = new RestRequest("pokemon", Method.Get);
@@ -34,7 +31,7 @@ public class PokeApiClient : IDisposable
         return _client.ExecuteAsync(request);
     }
 
-    // GET /type/{name}
+    //get /type/{name}
     public Task<RestResponse> GetTypeAsync(string typeName)
     {
         var request = new RestRequest("type/{name}", Method.Get);
